@@ -1,0 +1,29 @@
+query Input {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          product {
+            title
+          }
+        }
+        ... on CustomProduct {
+          title
+        }
+      }
+    }
+    buyerIdentity {
+      customer {
+        id
+        hasAnyTag(tags: ["VIP"])
+      }
+    }
+  }
+}
